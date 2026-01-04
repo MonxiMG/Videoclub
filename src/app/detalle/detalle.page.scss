@@ -1,0 +1,8 @@
+.poster {
+    width: 100%;
+    max-height: min(50vh, 520px); /* se adapta a pantalla  con limie up-down*/
+    object-fit: contain;          /* NO recorta*/
+    display: block;
+    background: #fff;             /* relleno si sobran bandas */
+  }
+  

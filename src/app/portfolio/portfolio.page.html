@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/autor" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Portfolio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-list *ngIf="listaTrabajos">
+    <ion-item *ngFor="let actividad of listaTrabajos">
+      <ion-label class="ion-text-wrap">
+        <h2><strong>{{ actividad.titulo }}</strong></h2>
+        <p>{{ actividad.desc }}</p>
+        <p><strong>Fecha:</strong>{{ actividad.fecha }}</p>
+        <p *ngIf="actividad.fecha">
+          <strong>Enlace:</strong>
+          <a [href]="actividad.enlace" target="_blank" rel="noopener">
+            {{ actividad.enlace }}
+          </a>
+        </p>  
+      </ion-label>
+    </ion-item>
+
+    
+  <!-- <ion-item>
+      <ion-label>
+        <h2><strong>Brújula</strong></h2>
+        <p>Mediante Android</p>
+        <p>11/2025</p>
+      </ion-label>
+    </ion-item> SIN EL BINDING-->
+
+  </ion-list>
+</ion-content>
