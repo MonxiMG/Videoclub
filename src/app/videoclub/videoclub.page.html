@@ -25,37 +25,39 @@
   <!-- CONTENEDOR si hay datos o no -->
   <div *ngIf="!!listaPeliculas?.length; else emptyList">
 
-    <!-- VISTA MODO LISTA -->
+    <!-- VISTA MODO LISTA o CUADRÍCULA  -->
     <ion-list *ngIf="modoLista === true; else modoGrid">
       <ion-item
-        *ngFor="let pelicula of listaPeliculas; index as id"
-        (click)="verPaginaDetalle(id)"
+        *ngFor="let pelicula of listaPeliculas"
+        (click)="verPaginaDetalle(pelicula.id)"
         button
         detail="true">
-
+    
         <ion-thumbnail slot="start">
-          <img [src]="posterPath(pelicula)" [alt]="pelicula.title" />
+          <ion-img [src]="pelicula.poster"></ion-img>
         </ion-thumbnail>
-
+    
         <ion-label>
           <h2>{{ pelicula.title }}</h2>
           <p><strong>Director:</strong> {{ pelicula.director }}</p>
           <p><strong>Año:</strong> {{ pelicula.year }}</p>
         </ion-label>
+    
       </ion-item>
     </ion-list>
+    
 
     <!-- VISTA MODO CUADRÍCULA -->
     <ng-template #modoGrid>
       <ion-grid>
         <ion-row>
           <ion-col
-            *ngFor="let pelicula of listaPeliculas; index as id"
+            *ngFor="let pelicula of listaPeliculas"
             size="6" size-sm="4" size-md="3" size-lg="3" size-xl="3"
-            (click)="verPaginaDetalle(id)">
+            (click)="verPaginaDetalle(pelicula.id)">
 
             <ion-card button>
-              <img class="grid-poster" [src]="posterPath(pelicula)" [alt]="pelicula.title" />
+              <img class="grid-poster" [src]="pelicula.poster" [alt]="pelicula.title" />
 
               <ion-card-content class="ion-text-wrap">
                 <strong>{{ pelicula.title }}</strong><br />

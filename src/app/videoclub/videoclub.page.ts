@@ -2,8 +2,11 @@ import { Component, OnInit } from '@angular/core';
 //import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
-//Para el servicio  Ejer 4
-import { PeliculasService, Pelicula } from '../services/peliculas';
+//Para el servicio  Ejer 4 datos locales
+//import { PeliculasService, Pelicula } from '../services/peliculas';
+
+//PAra el ejercicio 6 - desde datos externos
+import { PeliculasAPIService } from '../services/peliculas-api';
 
 
 // Esto es para usar el json de assets
@@ -67,7 +70,10 @@ export class VideoclubPage implements OnInit {
 
   verPaginaDetalle(id: number): void {
     this.router.navigate(['/detalle', id]);
-  } */
+  } 
+
+
+
 
   listaPeliculas: Pelicula[] = [];
 
@@ -85,14 +91,36 @@ export class VideoclubPage implements OnInit {
 
   posterPath(p: Pelicula): string {
     return `assets/image/${p.poster}`;
-  }
+  } */
+
+  listaPeliculas: any[] = [];
 
   /* Para cambio de vista */
   modoLista: boolean = true;
 
-  cambiarVista(): void {
-    this.modoLista = !this.modoLista;
+      constructor(
+      private peliculasAPIService: PeliculasAPIService,
+      private router: Router
+    ) {}
+  
+    ngOnInit() {
+      this.peliculasAPIService.getPeliculas().subscribe(
+        (result: any) => {
+          this.listaPeliculas = result;
+        },
+        (err: any) => {
+          console.log(err);
+        }
+      );
+    }
+  
+    cambiarVista(): void {
+      this.modoLista = !this.modoLista;
+    }
+  
+    verPaginaDetalle(id: any): void {
+      this.router.navigate(['/detalle', id]);
+    } 
 }
 
-}
 
